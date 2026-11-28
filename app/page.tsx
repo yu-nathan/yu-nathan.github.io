@@ -15,6 +15,7 @@ import {
 
 import { SiteHeader } from "@/components/site-header";
 import { JobTrackerPreview } from "@/components/job-tracker-preview";
+import { SlimeCampPreview } from "@/components/slime-camp-preview";
 import { TichuPreview } from "@/components/tichu-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,11 +45,11 @@ type SocialLink = {
 type Project = {
   title: string;
   description: string;
-  websiteHref: string;
+  websiteHref?: string;
   githubHref?: string;
   tags: string[];
   eyebrow: string;
-  visual: "elo" | "site" | "tracker";
+  visual: keyof typeof projectPreviews;
 };
 
 type Experience = {
@@ -130,6 +131,17 @@ const instagramPosts: InstagramPost[] = [
   },
 ];
 
+const projectPreviews = {
+  elo: <TichuPreview />,
+  tracker: <JobTrackerPreview />,
+  "slime-camp": <SlimeCampPreview />,
+  site: (
+    <div className="text-foreground/80 mt-auto font-serif text-6xl leading-none tracking-tight sm:text-7xl">
+      NY<span className="text-accent">.</span>
+    </div>
+  ),
+};
+
 const projects: Project[] = [
   {
     title: "Tichu Elo System",
@@ -148,6 +160,14 @@ const projects: Project[] = [
     description: "Private job applications, grouped by company.",
     websiteHref: "https://job-tracker.nyu1997.chatgpt.site",
     tags: ["TypeScript", "React", "Cloudflare D1"],
+  },
+  {
+    title: "Slime Camp",
+    eyebrow: "Native macOS app",
+    visual: "slime-camp",
+    description:
+      "A macOS overlay for MapleStory Classic World that uses on-device text recognition to track EXP, mesos, and loot. Saved sessions show hourly rates, potion costs, and net mesos.",
+    tags: ["SwiftUI", "ScreenCaptureKit", "Vision"],
   },
   {
     title: "Personal Portfolio",
@@ -376,33 +396,19 @@ const Home = () => {
               </Button>
             </div>
 
-            <div className="mt-14 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-14 grid gap-6 lg:grid-cols-2">
               {projects.map((project) => (
                 <Card
                   key={project.title}
                   className="group flex min-h-[28rem] flex-col p-2 transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div
-                    className={
-                      project.visual === "elo"
-                        ? "project-visual project-visual-elo"
-                        : project.visual === "tracker"
-                          ? "project-visual project-visual-tracker"
-                          : "project-visual project-visual-site"
-                    }
+                    className={`project-visual project-visual-${project.visual}`}
                   >
                     <span className="text-foreground/50 font-mono text-xs">
                       {project.eyebrow}
                     </span>
-                    {project.visual === "elo" ? (
-                      <TichuPreview />
-                    ) : project.visual === "tracker" ? (
-                      <JobTrackerPreview />
-                    ) : (
-                      <div className="text-foreground/80 mt-auto font-serif text-6xl leading-none tracking-tight sm:text-7xl">
-                        NY<span className="text-accent">.</span>
-                      </div>
-                    )}
+                    {projectPreviews[project.visual]}
                   </div>
                   <CardHeader className="px-5 pt-6 sm:px-7">
                     <CardTitle className="text-3xl">{project.title}</CardTitle>
@@ -416,7 +422,7 @@ const Home = () => {
                         <Badge key={tag}>{tag}</Badge>
                       ))}
                     </div>
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap gap-4 empty:hidden">
                       {[
                         { href: project.websiteHref, label: "Visit website" },
                         { href: project.githubHref, label: "View code" },

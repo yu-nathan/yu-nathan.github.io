@@ -136,17 +136,13 @@ body {
     #e8ded1;
 }
 
-/* Match the overlay's Ellinia palette. */
+/* Match the overlay's Night Forest palette. */
 .project-visual-slime-camp {
-  --foreground: #1c3b30;
-  --card: #f0f2e3;
-  --border: #bacfb3;
-  --slime-camp-fern: #d1e6bf;
-  --slime-camp-honey: #f7e6ad;
-  --slime-camp-experience: #85d13d;
-  background: linear-gradient(145deg, var(--card), var(--slime-camp-fern));
+  @apply px-4 py-5 sm:px-6;
+  --foreground: #e2f2e6;
+  background: #16282b;
   color: var(--foreground);
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 /* Keep this thumbnail palette aligned with the Job Tracker app. */

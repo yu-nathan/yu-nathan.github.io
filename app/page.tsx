@@ -163,11 +163,11 @@ const projects: Project[] = [
   },
   {
     title: "Slime Camp",
-    eyebrow: "Native macOS app",
+    eyebrow: "Desktop app",
     visual: "slime-camp",
     description:
-      "A macOS overlay for MapleStory Classic World that uses on-device text recognition to track EXP, mesos, and loot. Saved sessions show hourly rates, potion costs, and net mesos.",
-    tags: ["SwiftUI", "ScreenCaptureKit", "Vision"],
+      "A macOS and Windows overlay for MapleStory Classic World that tracks EXP, level progress, and loot from the game window. It estimates net mesos after potion costs and loot sales, saves session history, and includes an offline map and mob atlas.",
+    tags: ["Swift", "SwiftUI", "Electron"],
   },
   {
     title: "Personal Portfolio",
